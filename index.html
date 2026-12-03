@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Math Quest</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+<header class="topbar">
+    <div class="logo">
+        <span class="logo-icon">∑</span>
+        <div>
+            <h2>MATH QUEST</h2>
+            <small>Endless Mathematics Adventure</small>
+        </div>
+    </div>
+    <div class="player-rank">
+        <span id="rankBadge">BRONZE III</span>
+        <span id="headerXP">0 XP</span>
+        <span class="coin-header">🪙 <b id="headerCoins">0</b></span>
+    </div>
+</header>
+
+<main>
+
+<section id="homePage" class="page active">
+    <div class="welcome">
+        <p class="eyebrow">WELCOME BACK</p>
+        <h1>Ready to <span>Challenge?</span></h1>
+        <p>Terus berlatih, kumpulkan XP dan taklukkan seluruh rank Math Quest!</p>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card"><small>TOTAL XP</small><h2 id="homeXP">0</h2></div>
+        <div class="stat-card"><small>BEST SCORE</small><h2 id="homeBest">0</h2></div>
+        <div class="stat-card"><small>LEVEL</small><h2 id="homeLevel">1</h2></div>
+    </div>
+
+    <div class="main-card">
+        <div class="card-label">ENDLESS GAME MODE</div>
+        <h2>Mathematics Challenge</h2>
+        <p>Jawab soal sebanyak mungkin. Tidak ada batas level maupun jumlah soal. Kamu bebas berhenti kapan saja.</p>
+        <div class="operation-list">
+            <span>＋ Addition</span><span>－ Subtraction</span>
+            <span>× Multiplication</span><span>÷ Division</span>
+        </div>
+        <button class="primary-btn" onclick="startGame()">START GAME →</button>
+    </div>
+
+    <div class="rank-preview">
+        <h3>YOUR CURRENT RANK</h3>
+        <h2 id="homeRank">BRONZE III</h2>
+        <div class="xp-track"><div id="homeRankBar"></div></div>
+        <small id="homeNextRank">Next rank: Bronze II</small>
+    </div>
+
+    <div class="menu-grid">
+        <button onclick="showPage('profilePage')">👤 Profile</button>
+        <button onclick="showPage('achievementPage')">🏆 Achievement</button>
+        <button onclick="showPage('historyPage')">📊 History</button>
+        <button onclick="showPage('shopPage')">🛍️ Shop</button>
+    </div>
+</section>
+
+<section id="gamePage" class="page">
+    <div class="game-header">
+        <button class="back-btn" onclick="confirmExit()">← STOP</button>
+        <div>
+            <span id="gameLevel">LEVEL 1</span>
+            <small id="questionNumber">QUESTION 1</small>
+        </div>
+        <div class="score-display">SCORE<strong id="gameScore">0</strong></div>
+    </div>
+
+    <div class="timer-card">
+        <div class="timer-info"><span>TIME LEFT</span><strong id="timerText">20s</strong></div>
+        <div class="timer-track"><div id="timerBar"></div></div>
+    </div>
+
+    <div class="question-card">
+        <span class="question-label">SOLVE THIS QUESTION</span>
+        <div id="operationLabel">ADDITION</div>
+        <h1 id="questionText">5 + 5 = ?</h1>
+        <div id="feedback"></div>
+        <div class="answer-grid">
+            <button class="answer-btn" id="answer0" onclick="checkAnswer(0)">0</button>
+            <button class="answer-btn" id="answer1" onclick="checkAnswer(1)">0</button>
+            <button class="answer-btn" id="answer2" onclick="checkAnswer(2)">0</button>
+            <button class="answer-btn" id="answer3" onclick="checkAnswer(3)">0</button>
+        </div>
+    </div>
+
+    <div class="game-footer">
+        <span>⚡ Streak: <strong id="streak">0</strong></span>
+        <span>🎯 Correct: <strong id="correctCount">0</strong></span>
+    </div>
+    <div class="game-footer">
+        <span>📚 Total Questions: <strong id="totalQuestions">0</strong></span>
+        <span>🏅 <strong id="liveRank">BRONZE III</strong></span>
+    </div>
+</section>
+
+<section id="resultPage" class="page">
+    <div class="result-card">
+        <div class="result-icon" id="resultIcon">🏆</div>
+        <p class="eyebrow" id="resultEyebrow">QUEST COMPLETED</p>
+        <h1 id="resultTitle">Quest Completed!</h1>
+        <p id="resultMessage" class="result-message">Great work!</p>
+        <div class="final-score"><small>YOUR SCORE</small><h2 id="finalScore">0</h2></div>
+        <div class="result-stats">
+            <div><strong id="resultCorrect">0</strong><small>Correct</small></div>
+            <div><strong id="resultWrong">0</strong><small>Wrong</small></div>
+            <div><strong id="resultXP">0</strong><small>XP Earned</small></div>
+        </div>
+        <div class="result-rank" id="resultRank"></div>
+        <p class="result-coins">🪙 Coins earned: <b id="resultCoins">0</b></p>
+        <button class="primary-btn" onclick="startGame()">PLAY AGAIN</button>
+        <button class="secondary-btn" onclick="showPage('homePage')">BACK TO HOME</button>
+    </div>
+</section>
+
+<section id="profilePage" class="page">
+    <button class="back-btn" onclick="showPage('homePage')">← Home</button>
+    <h1 class="page-title">Player Profile</h1>
+
+    <div class="profile-card">
+        <div class="avatar" id="profileAvatar">👤</div>
+        <h2 id="profileName">Player</h2>
+        <span id="profileRank">BRONZE III</span>
+        <div id="profileTitle" class="profile-title"></div>
+
+        <div class="profile-coins">🪙 <b id="profileCoins">0</b> Coins</div>
+
+        <div class="edit-name">
+            <input id="nameInput" type="text" maxlength="20" placeholder="Enter player name">
+            <button onclick="saveName()">SAVE</button>
+        </div>
+
+        <div class="xp-section">
+            <div class="xp-info"><span>EXPERIENCE</span><strong id="xpProgressText">0 / 3000 XP</strong></div>
+            <div class="xp-track"><div id="xpBar"></div></div>
+            <small id="nextRank">Next rank: Bronze II</small>
+        </div>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card"><small>GAMES</small><h2 id="profileGames">0</h2></div>
+        <div class="stat-card"><small>CORRECT</small><h2 id="profileCorrect">0</h2></div>
+        <div class="stat-card"><small>BEST SCORE</small><h2 id="profileBest">0</h2></div>
+    </div>
+
+    <button class="primary-btn shop-shortcut" onclick="showPage('shopPage')">🛍️ OPEN SHOP</button>
+    <h3 class="section-heading">RANK PROGRESSION</h3>
+    <div id="rankList" class="rank-list"></div>
+</section>
+
+<section id="shopPage" class="page">
+    <button class="back-btn" onclick="showPage('homePage')">← Home</button>
+    <h1 class="page-title">Quest Shop</h1>
+    <p class="page-description">Gunakan Coins untuk mempercantik profil Math Quest kamu.</p>
+
+    <div class="shop-wallet">
+        <span>YOUR BALANCE</span>
+        <strong>🪙 <b id="shopCoins">0</b> Coins</strong>
+    </div>
+
+    <div class="shop-section">
+        <h2>🎭 Avatar</h2>
+        <div id="avatarShop" class="shop-grid"></div>
+    </div>
+
+    <div class="shop-section">
+        <h2>🎨 Username Color</h2>
+        <div id="colorShop" class="shop-grid"></div>
+    </div>
+
+    <div class="shop-section">
+        <h2>🖼️ Avatar Frame</h2>
+        <div id="frameShop" class="shop-grid"></div>
+    </div>
+
+    <div class="shop-section">
+        <h2>👑 Profile Title</h2>
+        <div id="titleShop" class="shop-grid"></div>
+    </div>
+
+    <p class="shop-note">Item yang sudah dibeli bisa digunakan kapan saja melalui toko ini.</p>
+</section>
+
+<section id="achievementPage" class="page">
+    <button class="back-btn" onclick="showPage('homePage')">← Home</button>
+    <h1 class="page-title">Achievements</h1>
+    <p class="page-description">Unlock achievements by completing challenges.</p>
+    <div id="achievementList" class="achievement-list"></div>
+</section>
+
+<section id="historyPage" class="page">
+    <button class="back-btn" onclick="showPage('homePage')">← Home</button>
+    <h1 class="page-title">Game History</h1>
+    <p class="page-description">Your previous game sessions.</p>
+    <div id="historyList" class="history-list"></div>
+</section>
+
+</main>
+
+<footer>
+    <p>© 2026 MATH QUEST</p>
+    <small>Train Your Brain. Reach The Top.</small>
+</footer>
+</div>
+
+<script src="./script.js"></script>
+</body>
+</html>
